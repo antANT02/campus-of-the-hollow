@@ -60,9 +60,13 @@ public partial class EnemyController : CharacterBody3D
             _flashMaterial.AlbedoColor = Colors.White;
         }
 
+        if (EnemyHurtbox != null)
+            EnemyHurtbox.OnHitReceived += TakeDamage;
+
         if (EventBus.Instance != null)
             EventBus.Instance.OnBonfireRested += OnBonfireRested;
     }
+
 
     public override void _ExitTree()
     {
@@ -182,6 +186,7 @@ public partial class EnemyController : CharacterBody3D
             return;
 
         _currentHp -= damage;
+        GD.Print($"[EnemyController] {EnemyName} recebeu {damage} de dano. HP restante: {_currentHp}/{MaxHp}");
         GD.Print($"[{EnemyName}] Recebeu {damage} de dano! HP restante: {Mathf.Max(0, _currentHp)}/{MaxHp}");
 
         // Flash visual de dano
