@@ -9,7 +9,7 @@ Este documento define a evolução incremental do projeto **Ashes of the Crown**
 - [x] 4. Implementar feedback de dano visual/sonoro básico (flash de material ou interrupção de animação) no `EnemyController`.
 
 ## Fase 2: Gestão de HUD e Interface
-- [ ] 5. Conectar o `HudPresenter` aos sinais do `StatsComponent` do Player para atualização em tempo real de Vida e Stamina na cena `HUD.tscn`.
+- [x] 5. Conectar o `HudPresenter` aos sinais do `StatsComponent` do Player para atualização em tempo real de Vida e Stamina na cena `HUD.tscn`.
 - [ ] 6. Adicionar suporte na HUD para exibição de itens equipados e quantidade de Biomassa coletada (`BiomassaDrop`).
 
 ## Fase 3: Mundo, Progressão e Save
