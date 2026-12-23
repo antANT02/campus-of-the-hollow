@@ -8,6 +8,8 @@
 [ext_resource type="AnimationLibrary" uid="uid://b42wuawoam52m" path="res://assets/models/player/Dying.fbx" id="6_c5rqy"]
 [ext_resource type="AnimationLibrary" uid="uid://max7cfqp2gs2" path="res://assets/models/player/Idle.fbx" id="7_b6tgf"]
 [ext_resource type="AnimationLibrary" uid="uid://d2gxmmurd1dmi" path="res://assets/models/player/Running.fbx" id="8_73kkf"]
+[ext_resource type="PackedScene" path="res://assets/models/weapons/espada_antiga.glb" id="10_espada"]
+
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0qees"]
 
@@ -120,5 +122,12 @@ libraries/Attack = ExtResource("5_dnykm")
 libraries/Death = ExtResource("6_c5rqy")
 libraries/Idle = ExtResource("7_b6tgf")
 libraries/Run = ExtResource("8_73kkf")
+[node name="BoneAttachment3D_RightHand" type="BoneAttachment3D" parent="VisualRoot/Ch08_nonPBR/GeneralSkeleton" index="35"]
+bone_name = "mixamorig_RightHand"
+bone_idx = 35
+
+[node name="espada_antiga" parent="VisualRoot/Ch08_nonPBR/GeneralSkeleton/BoneAttachment3D_RightHand" index="0" instance=ExtResource("10_espada")]
+
+
 
 [editable path="VisualRoot/Ch08_nonPBR"]

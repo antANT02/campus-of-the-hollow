@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://dwqbs63s8u840" path="res://src/UI/HudPresenter.cs" id="1_kw0id"]
 
-[node name="HUD" type="CanvasLayer" unique_id=73071079 node_paths=PackedStringArray("HpBar", "FpBar", "StaminaBar", "BiomassaLabel", "DeathLabel")]
+[node name="HUD" type="CanvasLayer" unique_id=73071079 node_paths=PackedStringArray("HpBar", "FpBar", "StaminaBar", "BiomassaLabel", "DeathLabel", "EquippedItemLabel")]
 script = ExtResource("1_kw0id")
 HpBar = NodePath("HpBar")
 FpBar = NodePath("FpBar")
 StaminaBar = NodePath("StaminaBar")
 BiomassaLabel = NodePath("BiomassaLabel")
 DeathLabel = NodePath("DeathLabel")
+EquippedItemLabel = NodePath("EquippedItemLabel")
 
 [node name="HpBar" type="ProgressBar" parent="." unique_id=1574783593]
 offset_left = 20.0
@@ -31,9 +32,16 @@ offset_bottom = 91.0
 [node name="BiomassaLabel" type="Label" parent="." unique_id=1933499990]
 offset_left = 20.0
 offset_top = 90.0
-offset_right = 60.0
+offset_right = 160.0
 offset_bottom = 113.0
 text = "Biomassa: 0"
+
+[node name="EquippedItemLabel" type="Label" parent="." unique_id=1933499991]
+offset_left = 20.0
+offset_top = 115.0
+offset_right = 260.0
+offset_bottom = 138.0
+text = "Equipado: Espada Antiga / Doce de HP"
 
 [node name="DeathLabel" type="Label" parent="."]
 anchors_preset = 8

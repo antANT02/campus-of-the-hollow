@@ -10,7 +10,7 @@ Este documento define a evolução incremental do projeto **Ashes of the Crown**
 
 ## Fase 2: Gestão de HUD e Interface
 - [x] 5. Conectar o `HudPresenter` aos sinais do `StatsComponent` do Player para atualização em tempo real de Vida e Stamina na cena `HUD.tscn`.
-- [ ] 6. Adicionar suporte na HUD para exibição de itens equipados e quantidade de Biomassa coletada (`BiomassaDrop`).
+- [x] 6. Adicionar suporte na HUD para exibição de itens equipados e quantidade de Biomassa coletada (`BiomassaDrop`).
 
 ## Fase 3: Mundo, Progressão e Save
 - [ ] 7. Validar e expandir a interação com o marco do mundo (`FarolQuarentena.cs`) para checkpoint / descanso.

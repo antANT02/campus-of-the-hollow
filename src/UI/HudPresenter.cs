@@ -11,6 +11,7 @@ public partial class HudPresenter : CanvasLayer
     [Export] public ProgressBar StaminaBar { get; set; } = null!;
     [Export] public Label BiomassaLabel { get; set; } = null!;
     [Export] public Label DeathLabel { get; set; } = null!;
+    [Export] public Label EquippedItemLabel { get; set; } = null!;
 
     private int _biomassaTotal;
 
@@ -28,6 +29,9 @@ public partial class HudPresenter : CanvasLayer
 
         if (BiomassaLabel != null)
             BiomassaLabel.Text = "Biomassa: 0";
+
+        if (EquippedItemLabel != null)
+            EquippedItemLabel.Text = "Equipado: Espada Antiga / Doce de HP";
 
         if (DeathLabel != null)
             DeathLabel.Text = "";
