@@ -34,6 +34,13 @@ public partial class EnemyController : CharacterBody3D
     private uint _collisionMask;
     private PlayerController _player;
 
+    [Export] public MeshInstance3D MeshNode { get; set; } = null!;
+    
+    private StandardMaterial3D _flashMaterial;
+    private Material _originalMaterial;
+    private float _flashTimer;
+    private bool _isFlashing;
+
     public override void _Ready()
     {
         AddToGroup("enemies");
@@ -43,8 +50,15 @@ public partial class EnemyController : CharacterBody3D
         _collisionLayer = CollisionLayer;
         _collisionMask = CollisionMask;
 
-        if (EnemyHurtbox != null)
-            EnemyHurtbox.OnHitReceived += TakeDamage;
+        if (MeshNode == null)
+            MeshNode = GetNodeOrNull<MeshInstance3D>("MeshInstance3D");
+
+        if (MeshNode != null)
+        {
+            _originalMaterial = MeshNode.MaterialOverride;
+            _flashMaterial = new StandardMaterial3D();
+            _flashMaterial.AlbedoColor = Colors.White;
+        }
 
         if (EventBus.Instance != null)
             EventBus.Instance.OnBonfireRested += OnBonfireRested;
@@ -64,6 +78,19 @@ public partial class EnemyController : CharacterBody3D
         if (_dead)
             return;
 
+        float dt = (float)delta;
+
+        if (_isFlashing)
+        {
+            _flashTimer -= dt;
+            if (_flashTimer <= 0f)
+            {
+                _isFlashing = false;
+                if (MeshNode != null)
+                    MeshNode.MaterialOverride = _originalMaterial;
+            }
+        }
+
         if (EventBus.Instance != null && EventBus.Instance.IsPlayerRestingAtFarol)
         {
             Velocity = Vector3.Zero;
@@ -71,7 +98,6 @@ public partial class EnemyController : CharacterBody3D
             return;
         }
 
-        float dt = (float)delta;
         PlayerController player = GetPlayer();
 
         Vector3 velocity = Velocity;
@@ -158,6 +184,18 @@ public partial class EnemyController : CharacterBody3D
         _currentHp -= damage;
         GD.Print($"[{EnemyName}] Recebeu {damage} de dano! HP restante: {Mathf.Max(0, _currentHp)}/{MaxHp}");
 
+        // Flash visual de dano
+        if (MeshNode != null && _flashMaterial != null)
+        {
+            MeshNode.MaterialOverride = _flashMaterial;
+            _isFlashing = true;
+            _flashTimer = 0.12f;
+        }
+
+        // Interrupção momentânea de movimento ao receber dano
+        Velocity = Vector3.Zero;
+        _attackCooldown = Mathf.Max(_attackCooldown, 0.4f);
+
         if (_currentHp <= 0f)
             Die();
     }
@@ -184,6 +222,10 @@ public partial class EnemyController : CharacterBody3D
         IsAggroed = false;
         _currentHp = MaxHp;
         _attackCooldown = AttackInterval;
+        _isFlashing = false;
+        if (MeshNode != null)
+            MeshNode.MaterialOverride = _originalMaterial;
+
         Velocity = Vector3.Zero;
         GlobalPosition = _spawnPosition;
         GlobalRotation = _spawnRotation;
