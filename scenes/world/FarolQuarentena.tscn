@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d166k2q04b4ms"]
+
+[ext_resource type="Script" uid="uid://3qkklhn0ktqc" path="res://src/World/FarolQuarentena.cs" id="1_3gyw1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7fukc"]
+radius = 2.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_77j7r"]
+top_radius = 0.25
+bottom_radius = 0.25
+
+[node name="FarolQuarentena" type="Area3D" unique_id=1183328049]
+script = ExtResource("1_3gyw1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=523726909]
+shape = SubResource("SphereShape3D_7fukc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1784341509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CylinderMesh_77j7r")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1845539295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+light_color = Color(0.29350114, 1, 0.98209304, 1)
+light_energy = 2.0
+omni_range = 6.0

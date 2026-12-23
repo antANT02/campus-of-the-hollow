@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://cmtf68kpnqjpm"]
+
+[ext_resource type="PackedScene" uid="uid://bd5oewjytgktx" path="res://scenes/entities/player.tscn" id="1_dwm5j"]
+[ext_resource type="Texture2D" uid="uid://dbuxmq7x5wgua" path="res://assets/textures/Concrete033_1K-JPG_Color.jpg" id="1_qew2e"]
+[ext_resource type="PackedScene" uid="uid://bb3rkxolbd8rv" path="res://scenes/entities/aluno_infectado.tscn" id="2_7fukc"]
+[ext_resource type="Texture2D" uid="uid://chk6wpkkhqeye" path="res://assets/textures/Concrete033_1K-JPG_NormalGL.jpg" id="2_8e03x"]
+[ext_resource type="Texture2D" uid="uid://db86rdmdasr1w" path="res://assets/textures/Concrete033_1K-JPG_Roughness.jpg" id="3_lxe5v"]
+[ext_resource type="PackedScene" uid="uid://dbjrynkgsihl5" path="res://scenes/ui/HUD.tscn" id="4_77j7r"]
+[ext_resource type="PackedScene" uid="uid://d166k2q04b4ms" path="res://scenes/world/FarolQuarentena.tscn" id="4_mrj1d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2d33c"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_77j7r"]
+albedo_color = Color(0.78431374, 0.78431374, 0.78431374, 1)
+albedo_texture = ExtResource("1_qew2e")
+roughness_texture = ExtResource("3_lxe5v")
+normal_enabled = true
+normal_scale = 1.2
+normal_texture = ExtResource("2_8e03x")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_7mvm5"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rui7o"]
+sky_top_color = Color(0.078431375, 0.09803922, 0.12941177, 1)
+sky_horizon_color = Color(0.20392157, 0.23529412, 0.2784314, 1)
+ground_bottom_color = Color(0.047058824, 0.05490196, 0.06666667, 1)
+ground_horizon_color = Color(0.13333334, 0.15294118, 0.18039216, 1)
+sun_angle_max = 15.0
+
+[sub_resource type="Sky" id="Sky_8e03x"]
+sky_material = SubResource("ProceduralSkyMaterial_rui7o")
+
+[sub_resource type="Environment" id="Environment_ew6oy"]
+background_mode = 2
+sky = SubResource("Sky_8e03x")
+ambient_light_source = 3
+ambient_light_color = Color(0.16470589, 0.19607843, 0.23921569, 1)
+ambient_light_sky_contribution = 0.6
+ambient_light_energy = 0.9
+tonemap_mode = 3
+tonemap_exposure = 1.2
+tonemap_white = 1.2
+ssao_enabled = true
+ssao_radius = 0.5
+ssao_intensity = 1.8
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.4
+glow_strength = 0.9
+glow_bloom = 0.12
+glow_blend_mode = 0
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.16862746, 0.2, 0.24705882, 1)
+fog_light_energy = 0.75
+fog_density = 0.18
+fog_aerial_perspective = 0.45
+adjustment_enabled = true
+adjustment_brightness = 0.98
+adjustment_contrast = 1.02
+adjustment_saturation = 0.82
+
+[node name="MainBootstrap" type="Node3D" unique_id=217102681]
+
+[node name="Chao" type="StaticBody3D" parent="." unique_id=1850546670]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Chao" unique_id=415648521]
+shape = SubResource("BoxShape3D_2d33c")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Chao" unique_id=1044016202]
+material_override = SubResource("StandardMaterial3D_77j7r")
+mesh = SubResource("BoxMesh_7mvm5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1674871897]
+transform = Transform3D(0.81915206, -0.40557978, 0.40557978, 0, 0.7071067, 0.7071067, -0.57357645, -0.5792279, 0.5792279, 0, 0, 0)
+light_color = Color(0.65882355, 0.7254902, 0.81960785, 1)
+light_energy = 1.1
+shadow_enabled = true
+shadow_blur = 1.5
+
+[node name="Player" parent="." unique_id=2041121947 instance=ExtResource("1_dwm5j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="AlunoInfectado" parent="." unique_id=1459068848 instance=ExtResource("2_7fukc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -5)
+
+[node name="HUD" parent="." unique_id=73071079 instance=ExtResource("4_77j7r")]
+
+[node name="FarolQuarentena" parent="." unique_id=1183328049 instance=ExtResource("4_mrj1d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -2)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="FarolQuarentena" unique_id=2066588337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+light_color = Color(1, 0.5411765, 0.16862746, 1)
+light_energy = 3.5
+shadow_enabled = true
+omni_range = 12.0
+omni_attenuation = 1.5
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=103847484]
+environment = SubResource("Environment_ew6oy")

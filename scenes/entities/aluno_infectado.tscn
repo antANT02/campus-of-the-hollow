@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bb3rkxolbd8rv"]
+
+[ext_resource type="Script" uid="uid://b5vh7kdthf7hm" path="res://src/Entities/Enemies/EnemyController.cs" id="1_vsjmu"]
+[ext_resource type="Script" uid="uid://cagptjognvklm" path="res://src/Combat/Hurtbox.cs" id="2_whs6g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3lvdu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ie0h"]
+albedo_color = Color(1, 0, 0.073311806, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3g06s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_llky0"]
+
+[node name="AlunoInfectado" type="CharacterBody3D" unique_id=1459068848 node_paths=PackedStringArray("EnemyHurtbox")]
+script = ExtResource("1_vsjmu")
+EnemyHurtbox = NodePath("Hurtbox")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1420941741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_3lvdu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=948485389]
+material_override = SubResource("StandardMaterial3D_1ie0h")
+mesh = SubResource("BoxMesh_3g06s")
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1315128226]
+script = ExtResource("2_whs6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=727655255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_llky0")

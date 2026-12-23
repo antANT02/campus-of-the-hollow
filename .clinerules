@@ -1,0 +1,14 @@
+# Regras de Desenvolvimento - Ashes of the Crown (Godot 4.8 / C# Mono)
+
+## 1. Arquitetura e Padrões de Código
+- **C# / Godot Mono 4.8:** Utilize C# idiomático, tipagem estrita, encapsulamento adequado e separação de responsabilidades (Componentes, State Machine, EventBus, Services).
+- **Modularidade:** Mantenha componentes desacoplados (`StatsComponent`, `Hurtbox`, `Hitbox`, `InputBuffer`).
+- **Idiomas:** Comentários, documentações e mensagens de commit devem ser em **Português do Brasil**. Nomes de classes, métodos e variáveis em C# seguem PascalCase / camelCase conforme convenções padrão do C# / Godot.
+
+## 2. Restrições e Escopo
+- **Escopo Restrito:** Nunca altere arquivos, cenas ou scripts fora da tarefa estritamente solicitada.
+- **Verificação de Compilação:** Sempre execute `dotnet build` ao finalizar qualquer edição em arquivos `.cs` e corrija imediatamente quaisquer erros de compilação ou warnings críticos.
+
+## 3. Qualidade e Consistência
+- Siga estritamente o guia visual especificado em `DESIGN.md`.
+- Mantenha a hierarquia de cenas (`scenes/`) e scripts (`src/`) limpa e organizada.
