@@ -5,7 +5,7 @@ Este documento define a evolução incremental do projeto **Ashes of the Crown**
 ## Fase 1: Refinamento de Combate e Movimentação
 - [x] 1. Ajustar transições e parâmetros da State Machine do player (`PlayerStateMachine`, `ConcreteStates`) para maior responsividade em esquivas e ataques.
 - [x] 2. Conectar o sistema de `InputBuffer` às ações de ataque e rolagem no `PlayerController`.
-- [ ] 3. Integrar o `StatsComponent` do inimigo (`aluno_infectado.tscn` / `EnemyController`) para receber dano via sistema de `Hurtbox`/`Hitbox`.
+- [x] 3. Integrar o `StatsComponent` do inimigo (`aluno_infectado.tscn` / `EnemyController`) para receber dano via sistema de `Hurtbox`/`Hitbox`.
 - [ ] 4. Implementar feedback de dano visual/sonoro básico (flash de material ou interrupção de animação) no `EnemyController`.
 
 ## Fase 2: Gestão de HUD e Interface
