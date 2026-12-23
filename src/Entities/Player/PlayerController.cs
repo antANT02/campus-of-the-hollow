@@ -38,11 +38,16 @@ public partial class PlayerController : CharacterBody3D
     private string _respawnFarolId = "inicio";
     private const float RespawnDelay = 2.5f;
     private BiomassaDrop? _currentBiomassaDrop;
+    private float _doceHpTimer;
+    private Node3D? _doceHpNode;
 
     public override void _Ready()
     {
         Input.MouseMode = Input.MouseModeEnum.Captured;
         AnimPlayer ??= GetNodeOrNull<AnimationPlayer>("VisualRoot/Ch08_nonPBR/AnimationPlayer");
+        _doceHpNode = GetNodeOrNull<Node3D>("VisualRoot/Ch08_nonPBR/GeneralSkeleton/BoneAttachment3D_RightHand/doce_hp");
+        if (_doceHpNode != null)
+            _doceHpNode.Visible = false;
         GD.Print(AnimPlayer == null ? "[Anim] AnimPlayer é NULL!" : $"[Anim] Encontradas: {string.Join(", ", AnimPlayer.GetAnimationList())}");
 
         if (CameraPivot != null)
@@ -105,7 +110,7 @@ public partial class PlayerController : CharacterBody3D
         else if (@event.IsActionPressed("attack_light"))
             Buffer.RegisterAction("attack_light");
         else if (@event.IsActionPressed("heal"))
-            Stats?.TryUseDoceHp();
+            TryUseDoceHpAction();
 
         // Tecla T apenas para testar tomar dano e curar com o Doce de HP
         if (@event is InputEventKey key && key.Pressed && !key.Echo && key.Keycode == Key.T)
@@ -114,6 +119,15 @@ public partial class PlayerController : CharacterBody3D
 
     public override void _PhysicsProcess(double delta)
     {
+        if (_doceHpTimer > 0f)
+        {
+            _doceHpTimer -= (float)delta;
+            if (_doceHpTimer <= 0f && _doceHpNode != null)
+            {
+                _doceHpNode.Visible = false;
+            }
+        }
+
         if (_dead)
         {
             Velocity = Vector3.Zero;
@@ -145,11 +159,19 @@ public partial class PlayerController : CharacterBody3D
         }
         else if (EventBus.Instance?.IsPlayerRestingAtFarol == true)
         {
-            PlayAnim("Idle/mixamo_com");
+            PlayAnim("idle_espada/mixamo_com");
+        }
+        else if (_fsm.CurrentState == RollState)
+        {
+            PlayAnim("roll/mixamo_com");
+        }
+        else if (_doceHpTimer > 0f)
+        {
+            PlayAnim("comer_doce/mixamo_com");
         }
         else if (_fsm.CurrentState == AttackLightState)
         {
-            PlayAnim("Attack/mixamo_com");
+            PlayAnim("combo_espada/mixamo_com");
         }
         else if (new Vector3(Velocity.X, 0f, Velocity.Z).Length() > 0.1f)
         {
@@ -157,7 +179,20 @@ public partial class PlayerController : CharacterBody3D
         }
         else
         {
-            PlayAnim("Idle/mixamo_com");
+            PlayAnim("idle_espada/mixamo_com");
+        }
+    }
+
+    private void TryUseDoceHpAction()
+    {
+        if (_dead || Stats == null || Stats.CurrentDoceHp <= 0 || Stats.CurrentHp >= Stats.MaxHp || _doceHpTimer > 0f)
+            return;
+
+        if (Stats.TryUseDoceHp())
+        {
+            _doceHpTimer = 1.6f;
+            if (_doceHpNode != null)
+                _doceHpNode.Visible = true;
         }
     }
 
@@ -169,6 +204,9 @@ public partial class PlayerController : CharacterBody3D
         _dead = true;
         _respawnTimer = RespawnDelay;
         Buffer.Clear();
+        _doceHpTimer = 0f;
+        if (_doceHpNode != null)
+            _doceHpNode.Visible = false;
 
         if (_fsm.CurrentState != LocomotionState)
             _fsm.ChangeState(LocomotionState);
@@ -212,6 +250,9 @@ public partial class PlayerController : CharacterBody3D
         Velocity = Vector3.Zero;
         SetWeaponHitboxActive(false);
         _dead = false;
+        _doceHpTimer = 0f;
+        if (_doceHpNode != null)
+            _doceHpNode.Visible = false;
 
         EventBus.Instance?.EmitBonfireRested(_respawnFarolId);
         EventBus.Instance?.SetPlayerResting(true);
@@ -231,6 +272,9 @@ public partial class PlayerController : CharacterBody3D
 
     public void ApplyMovement(double delta, float speed)
     {
+        if (_doceHpTimer > 0f)
+            speed *= 0.4f;
+
         Vector3 dir = GetCameraRelativeInput();
         float vy = IsOnFloor() ? 0f : Velocity.Y - Gravity * (float)delta;
 
