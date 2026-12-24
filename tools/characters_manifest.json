@@ -1,6 +1,16 @@
 {
-  "characters": [
-    { "id": "aluno_infectado", "url": "https://example.com/aluno.glb" },
-    { "id": "vanadidas", "url": "https://example.com/vanadidas.glb" }
+  "assets": [
+    {
+      "id": "aluno_infectado",
+      "mode": "download",
+      "url": "https://example.com/aluno.glb",
+      "output": "assets/models/characters/aluno_infectado.glb"
+    },
+    {
+      "id": "farol_quarentena",
+      "mode": "generate",
+      "prompt": "An old, rusted, abandoned industrial lighthouse with quarantine signs, dark souls atmosphere, decaying, cinematic lighting, 3D model",
+      "output": "assets/models/props/farol_quarentena.glb"
+    }
   ]
 }

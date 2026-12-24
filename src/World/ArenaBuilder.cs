@@ -258,6 +258,8 @@ public partial class ArenaBuilder : Node3D
 
             var gradientTexture = new GradientTexture2D();
             gradientTexture.Fill = GradientTexture2D.FillEnum.Radial;
+            gradientTexture.FillFrom = new Vector2(0.5f, 0.5f);
+            gradientTexture.FillTo = new Vector2(0.5f, 0.0f);
             gradientTexture.Gradient = new Gradient();
             gradientTexture.Gradient.AddPoint(0.0f, new Color(1, 1, 0.8f, 1));
             gradientTexture.Gradient.AddPoint(1.0f, new Color(1, 0.3f, 0, 0));
@@ -291,7 +293,15 @@ public partial class ArenaBuilder : Node3D
         }
     }
 
-    private void PopulateArenaProps() { CreateProp("res://assets/models/props/Barrel_01/Barrel_01.gltf", new Vector3(5, 0, 5), Vector3.Zero); CreateProp("res://assets/models/props/painted_wooden_bench/painted_wooden_bench.gltf", new Vector3(-5, 0, -5), new Vector3(0, Mathf.Pi/2, 0)); }
+    private void PopulateArenaProps() {
+        Vector3[] brazierPositions = new Vector3[] { new Vector3(5.0f, 0, 5.0f), new Vector3(-5.0f, 0, 5.0f), new Vector3(5.0f, 0, -5.0f), new Vector3(-5.0f, 0, -5.0f) };
+        foreach (var pos in brazierPositions) { CreateProp("res://assets/models/props/Barrel_01/Barrel_01.gltf", pos + new Vector3(1.5f, 0, 1.5f), Vector3.Zero); }
+        CreateProp("res://assets/models/props/Barrel_01/Barrel_01.gltf", new Vector3(8.0f, 0, 0.0f), Vector3.Zero);
+        CreateProp("res://assets/models/props/Barrel_01/Barrel_01.gltf", new Vector3(-8.0f, 0, 0.0f), Vector3.Zero);
+        CreateProp("res://assets/models/props/painted_wooden_bench/painted_wooden_bench.gltf", new Vector3(0, 0, 10.0f), new Vector3(0, 0, 0));
+        CreateProp("res://assets/models/props/painted_wooden_bench/painted_wooden_bench.gltf", new Vector3(0, 0, -10.0f), new Vector3(0, (float)Mathf.Pi, 0));
+        for (int i = 0; i < 8; i++) { float angle = i * (Mathf.Pi * 2.0f / 8.0f); float x = Mathf.Cos(angle) * 10.5f; float z = Mathf.Sin(angle) * 10.5f; CreateProp("res://assets/models/props/rock_moss_set_01/rock_moss_set_01.gltf", new Vector3(x, 0, z), new Vector3(0, angle, 0)); }
+    }
 
     private void CreateProp(string modelPath, Vector3 position, Vector3 rotation, bool staticBody = true)
     {
@@ -354,6 +364,7 @@ public partial class ArenaBuilder : Node3D
         AddChild(ashParticles);
     }
 }
+
 
 
 
