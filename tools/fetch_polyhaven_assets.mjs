@@ -8,6 +8,7 @@ const MANIFEST_PATH = 'tools/assets_manifest.json';
 const USER_AGENT = 'AshesOfTheCrown/1.0 (godot-indie-game)';
 
 async function downloadFile(url, dest) {
+    console.log('Baixando: ' + url + ' para ' + dest);
     const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
     if (!response.ok) throw new Error('Falha ao baixar ' + url + ': ' + response.statusText);
     await fs.mkdir(path.dirname(dest), { recursive: true });
@@ -25,28 +26,36 @@ async function main() {
         const res = await fetch('https://api.polyhaven.com/files/' + assetId, { headers: { 'User-Agent': USER_AGENT } });
         const data = await res.json();
 
-        const gltfData = data['gltf']?.['1k'];
-        if (gltfData) {
+        // PolyHaven structure
+        const gltfBase = data.gltf?.['1k'];
+        
+        if (gltfBase) {
             const destFolder = 'assets/models/props/' + assetId;
             try { await fs.mkdir(destFolder, { recursive: true }); } catch (e) {}
 
-            const filesToDownload = [];
-            if (gltfData['gltf']?.url) filesToDownload.push({ url: gltfData['gltf'].url, path: assetId + '.gltf' });
-            if (gltfData['include']) {
-                for (const [filename, fileInfo] of Object.entries(gltfData['include'])) {
-                    filesToDownload.push({ url: fileInfo.url, path: filename });
+            // Baixar o GLTF principal
+            if (gltfBase.gltf?.url) {
+                await downloadFile(gltfBase.gltf.url, path.join(destFolder, assetId + '.gltf'));
+            }
+
+            // Baixar arquivos extras (incluindo o .bin) a partir de 'include'
+            if (gltfBase.gltf?.include) {
+                for (const [filename, fileInfo] of Object.entries(gltfBase.gltf.include)) {
+                    if (fileInfo.url) {
+                        await downloadFile(fileInfo.url, path.join(destFolder, filename));
+                    }
                 }
             }
 
-            for (const file of filesToDownload) {
-                const destPath = path.join(destFolder, file.path);
-                if (!existsSync(destPath)) {
-                    console.log('Baixando ' + file.path + '...');
-                    await downloadFile(file.url, destPath);
+            // Baixar texturas
+            for (const [key, val] of Object.entries(data)) {
+                const texture = val['1k']?.jpg;
+                if (texture?.url) {
+                    const texFolder = path.join(destFolder, 'textures');
+                    try { await fs.mkdir(texFolder, { recursive: true }); } catch (e) {}
+                    await downloadFile(texture.url, path.join(texFolder, path.basename(new URL(texture.url).pathname)));
                 }
             }
-        } else {
-            console.warn('Dados GLTF para ' + assetId + ' não encontrados.');
         }
     }
 }

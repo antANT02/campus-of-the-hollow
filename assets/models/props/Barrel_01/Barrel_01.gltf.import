@@ -3,12 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://duad8at05clnd"
-valid=false
+uid="uid://ba0rnd5o610gj"
+path="res://.godot/imported/Barrel_01.gltf-f5d31fa134aaeb495aa05420d8c1101b.scn"
 
 [deps]
 
 source_file="res://assets/models/props/Barrel_01/Barrel_01.gltf"
+dest_files=["res://.godot/imported/Barrel_01.gltf-f5d31fa134aaeb495aa05420d8c1101b.scn"]
 
 [params]
 

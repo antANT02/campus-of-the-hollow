@@ -3,12 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://coydcfrll7n27"
-valid=false
+uid="uid://dbl76qp6no2b4"
+path="res://.godot/imported/painted_wooden_bench.gltf-1ea60b90a634aa1ca2d7b34ab3f7660e.scn"
 
 [deps]
 
 source_file="res://assets/models/props/painted_wooden_bench/painted_wooden_bench.gltf"
+dest_files=["res://.godot/imported/painted_wooden_bench.gltf-1ea60b90a634aa1ca2d7b34ab3f7660e.scn"]
 
 [params]
 

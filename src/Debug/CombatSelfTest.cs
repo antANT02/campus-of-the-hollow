@@ -1,4 +1,4 @@
-﻿using Godot;
+using Godot;
 using System.Collections.Generic;
 using AshesOfTheCrown.Entities.Player;
 using AshesOfTheCrown.Entities;
@@ -22,19 +22,34 @@ public partial class CombatSelfTest : Node3D
 
     private async void RunTest()
     {
-        GD.Print("[CombatSelfTest] Pulando verificacao de recursos .gltf temporariamente para validar o combate.");
+        // 1. Verificacao de recursos
+        foreach (var path in _modelPaths)
+        {
+            var res = ResourceLoader.Load(path);
+            if (res == null)
+            {
+                GD.PrintErr($"[SELF-TEST FAIL] Falha ao carregar modelo: {path}");
+                GetTree().Quit();
+                return;
+            }
+        }
         
         // 2. Testa combate
         var playerScene = GD.Load<PackedScene>("res://scenes/entities/player.tscn");
         var player = playerScene.Instantiate<PlayerController>();
-        player.GlobalPosition = Vector3.Zero;
         AddChild(player);
-
+        
         var enemyScene = GD.Load<PackedScene>("res://scenes/entities/aluno_infectado.tscn");
         var enemy = enemyScene.Instantiate<EnemyController>();
-        enemy.GlobalPosition = new Vector3(0, 0, -1.5f);
         AddChild(enemy);
 
+        // Aguarda estar na arvore para setar posicoes globais
+        await ToSignal(player, Node.SignalName.Ready);
+        await ToSignal(enemy, Node.SignalName.Ready);
+
+        player.GlobalPosition = Vector3.Zero;
+        enemy.GlobalPosition = new Vector3(0, 0, -1.5f);
+        
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 
         enemy.EnemyHurtbox?.ReceiveHit(180f, player.GlobalPosition);

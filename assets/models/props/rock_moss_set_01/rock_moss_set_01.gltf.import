@@ -3,12 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://be57ugy3minun"
-valid=false
+uid="uid://kwa7pcgu0jvg"
+path="res://.godot/imported/rock_moss_set_01.gltf-168acf62010902b5fb67b5606b07cef1.scn"
 
 [deps]
 
 source_file="res://assets/models/props/rock_moss_set_01/rock_moss_set_01.gltf"
+dest_files=["res://.godot/imported/rock_moss_set_01.gltf-168acf62010902b5fb67b5606b07cef1.scn"]
 
 [params]
 
