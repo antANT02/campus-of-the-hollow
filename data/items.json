@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "doce_hp",
+      "name": "Doce de HP",
+      "effect": "heal",
+      "value": 20
+    },
+    {
+      "id": "espada_antiga",
+      "name": "Espada Antiga",
+      "model": "res://assets/models/props/espada_antiga.glb",
+      "type": "weapon",
+      "damage": 10
+    }
+  ]
+}

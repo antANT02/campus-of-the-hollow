@@ -17,17 +17,16 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_ucweq"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_08t41"]
-size = Vector3(2, 2, 2.5)
-
 [sub_resource type="BoxMesh" id="BoxMesh_1ie0h"]
 size = Vector3(0.2, 0.2, 1)
 
-[node name="Player" type="CharacterBody3D" unique_id=2041121947 node_paths=PackedStringArray("CameraPivot", "Stats", "WeaponHitbox", "AnimPlayer")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_08t41"]
+size = Vector3(0.6, 0.6, 2.2)
+
+[node name="Player" type="CharacterBody3D" unique_id=2041121947 node_paths=PackedStringArray("CameraPivot", "Stats", "AnimPlayer")]
 script = ExtResource("1_1ie0h")
 CameraPivot = NodePath("CameraPivot")
 Stats = NodePath("StatsComponent")
-WeaponHitbox = NodePath("WeaponHitbox")
 AnimPlayer = NodePath("VisualRoot/Ch08_nonPBR/AnimationPlayer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=855044775]
@@ -39,13 +38,6 @@ mesh = SubResource("BoxMesh_ucweq")
 
 [node name="StatsComponent" type="Node" parent="." unique_id=1704717420]
 script = ExtResource("2_42nxq")
-
-[node name="WeaponHitbox" type="Area3D" parent="." unique_id=1992304140]
-script = ExtResource("3_5u6hq")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WeaponHitbox" unique_id=819678121]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.5)
-shape = SubResource("BoxShape3D_08t41")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1593290603]
 
@@ -119,6 +111,17 @@ bone_idx = 35
 
 [node name="espada_antiga" parent="VisualRoot/Ch08_nonPBR/GeneralSkeleton/BoneAttachment3D_RightHand" unique_id=1312873586 instance=ExtResource("10_espada")]
 transform = Transform3D(0.022941256, 0.030290704, -0.032498732, -0.019240145, 0.039742116, 0.023460096, 0.040043857, 0.001741535, 0.029890677, -0.2080605, 0.28591794, -0.37396446)
+
+[node name="WeaponHitbox" type="Area3D" parent="VisualRoot/Ch08_nonPBR/GeneralSkeleton/BoneAttachment3D_RightHand/espada_antiga" unique_id=1992304140]
+collision_layer = 2
+collision_mask = 4
+monitoring = true
+monitorable = false
+script = ExtResource("3_5u6hq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualRoot/Ch08_nonPBR/GeneralSkeleton/BoneAttachment3D_RightHand/espada_antiga/WeaponHitbox" unique_id=819678121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+shape = SubResource("BoxShape3D_08t41")
 
 [node name="doce_hp" parent="VisualRoot/Ch08_nonPBR/GeneralSkeleton/BoneAttachment3D_RightHand" unique_id=1104077652 instance=ExtResource("11_doce_hp")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)

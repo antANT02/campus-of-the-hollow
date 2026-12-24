@@ -1,0 +1,6 @@
+{
+  "characters": [
+    { "id": "aluno_infectado", "url": "https://example.com/aluno.glb" },
+    { "id": "vanadidas", "url": "https://example.com/vanadidas.glb" }
+  ]
+}

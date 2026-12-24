@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cb3combat_selftest"]
+
+[ext_resource type="Script" path="res://src/Debug/CombatSelfTest.cs" id="1_selfTest"]
+
+[node name="CombatSelfTestScene" type="Node3D"]
+script = ExtResource("1_selfTest")

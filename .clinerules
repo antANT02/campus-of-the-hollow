@@ -5,10 +5,25 @@
 - **Modularidade:** Mantenha componentes desacoplados (`StatsComponent`, `Hurtbox`, `Hitbox`, `InputBuffer`).
 - **Idiomas:** Comentários, documentações e mensagens de commit devem ser em **Português do Brasil**. Nomes de classes, métodos e variáveis em C# seguem PascalCase / camelCase conforme convenções padrão do C# / Godot.
 
-## 2. Restrições e Escopo
-- **Escopo Restrito:** Nunca altere arquivos, cenas ou scripts fora da tarefa estritamente solicitada.
-- **Verificação de Compilação:** Sempre execute `dotnet build` ao finalizar qualquer edição em arquivos `.cs` e corrija imediatamente quaisquer erros de compilação ou warnings críticos.
+## 2. Mapa Atual do Projeto (Evitar buscas desnecessárias)
+- **Cenas principais:** `scenes/entities/player.tscn`, `scenes/entities/aluno_infectado.tscn`, `scenes/core/main_bootstrap.tscn`.
+- **Scripts do Player:** `src/Entities/Player/PlayerController.cs`, `src/Entities/States/ConcreteStates.cs`.
+- **Animações do Player (`AnimationLibrary`):** `idle_espada/mixamo_com`, `Run/mixamo_com`, `combo_espada/mixamo_com`, `roll/mixamo_com`, `comer_doce/mixamo_com`, `Death/mixamo_com`.
+- **Hitbox do Player:** fica dentro de `VisualRoot/Ch08_nonPBR/GeneralSkeleton/BoneAttachment3D_RightHand/espada_antiga/WeaponHitbox` em `player.tscn`.
+- **Camadas de Colisão:** `WeaponHitbox` (`collision_layer = 2`, `collision_mask = 4`) e `Hurtbox` do inimigo (`collision_layer = 4`, `collision_mask = 2`).
 
-## 3. Qualidade e Consistência
+## 3. Restrições, Automação e Verificação
+- **Escopo Restrito:** Nunca altere arquivos, cenas ou scripts fora da tarefa estritamente solicitada.
+- **Git:** Nunca use `git diff` sem `--no-pager`.
+- **Proibido varrer o disco:** Nunca execute buscas recursivas no disco `C:\` (ex: `Get-ChildItem "C:\*Godot*" -Recurse`) para procurar o Godot.
+- **Uso do Godot MCP:** Utilize diretamente o servidor **Godot MCP** já configurado (`godot__run_project`, `godot__get_debug_output`, `godot__stop_project`) para rodar o projeto, inspecionar a saída do console e validar erros em tempo de execução.
+- **Verificação de Compilação:** Sempre execute `dotnet build` ao finalizar qualquer edição em arquivos `.cs` e corrija imediatamente quaisquer erros de compilação ou warnings críticos.
+- **Validação de Cenas (`.tscn` / `.tres`):** Ao editar cenas ou recursos em texto, **nunca** use sufixo `f` em números decimais (ex: use `0.4` e `1.8`, nunca `0.4f` ou `1.8f`) e revise a sintaxe linha por linha (vírgulas, parênteses, `ExtResource` e `SubResource`) para nunca deixar `Parse Error`.
+
+## 4. Qualidade, Design e Parte Gráfica
 - Siga estritamente o guia visual especificado em `DESIGN.md`.
 - Mantenha a hierarquia de cenas (`scenes/`) e scripts (`src/`) limpa e organizada.
+- **Automatização Visual:** Quando solicitado, você tem autorização para editar diretamente a parte gráfica via código e recursos do Godot:
+  - Criar e ajustar shaders (`.gdshader`) para VFX, materiais, sangue/biomassa e atmosfera.
+  - Configurar `WorldEnvironment` (fog, glow, tonemapping), luzes (`DirectionalLight3D`, `OmniLight3D`) e partículas (`GPUParticles3D`).
+  - Melhorar a UI / HUD (`.tscn` e C#) seguindo a estética sombria e minimalista de *Soulslike* (sem neon ou roxo genérico).

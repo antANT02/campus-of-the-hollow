@@ -45,6 +45,41 @@ public partial class PlayerController : CharacterBody3D
     {
         Input.MouseMode = Input.MouseModeEnum.Captured;
         AnimPlayer ??= GetNodeOrNull<AnimationPlayer>("VisualRoot/Ch08_nonPBR/AnimationPlayer");
+        if (AnimPlayer != null && AnimPlayer.HasAnimation("combo_espada/mixamo_com"))
+        {
+            var comboAnim = AnimPlayer.GetAnimation("combo_espada/mixamo_com");
+            if (comboAnim != null)
+            {
+                for (int i = 0; i < comboAnim.GetTrackCount(); i++)
+                {
+                    string trackPath = comboAnim.TrackGetPath(i).ToString();
+                    if (trackPath.Contains("Hips") || trackPath.Contains("mixamorig_Hips"))
+                    {
+                        if (comboAnim.TrackGetType(i) == Animation.TrackType.Position3D)
+                        {
+                            for (int k = 0; k < comboAnim.TrackGetKeyCount(i); k++)
+                            {
+                                Vector3 keyVal = (Vector3)comboAnim.TrackGetKeyValue(i, k);
+                                comboAnim.TrackSetKeyValue(i, k, new Vector3(0f, keyVal.Y, 0f));
+                            }
+                        }
+                    }
+                }
+                GD.Print("[PlayerController] Deslocamento horizontal X e Z removido com sucesso das trilhas do Hips em combo_espada/mixamo_com.");
+            }
+        }
+        
+        // Referência da Hitbox dentro de BoneAttachment3D/espada_antiga/Hitbox conforme solicitado
+        WeaponHitbox ??= GetNodeOrNull<Hitbox>("VisualRoot/Ch08_nonPBR/GeneralSkeleton/BoneAttachment3D_RightHand/espada_antiga/WeaponHitbox");
+        if (WeaponHitbox != null)
+        {
+            GD.Print("[PlayerController] WeaponHitbox encontrada com sucesso em BoneAttachment3D/espada_antiga/WeaponHitbox.");
+        }
+        else
+        {
+            GD.PrintErr("[PlayerController] ERRO: WeaponHitbox NÃO encontrada no caminho esperado!");
+        }
+
         _doceHpNode = GetNodeOrNull<Node3D>("VisualRoot/Ch08_nonPBR/GeneralSkeleton/BoneAttachment3D_RightHand/doce_hp");
         if (_doceHpNode != null)
             _doceHpNode.Visible = false;

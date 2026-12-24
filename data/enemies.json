@@ -1,0 +1,18 @@
+{
+  "enemies": [
+    {
+      "id": "aluno_infectado",
+      "name": "Aluno Infectado",
+      "model": "res://assets/models/characters/aluno_infectado.glb",
+      "stats": { "hp": 50, "damage": 5 }
+    }
+  ],
+  "bosses": [
+    {
+      "id": "vanadidas",
+      "name": "Vanadidas",
+      "model": "res://assets/models/characters/vanadidas.glb",
+      "stats": { "hp": 500, "damage": 20 }
+    }
+  ]
+}

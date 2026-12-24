@@ -10,21 +10,21 @@ public partial class Hitbox : Area3D
 
     public override void _Ready()
     {
-        Monitoring = false;
-        Monitorable = false;
+        Monitoring = true;
+        Monitorable = true;
         AreaEntered += OnAreaEntered;
     }
 
     public void SetActive(bool active)
     {
-        if (active && !Monitoring)
+        Monitoring = active;
+        Monitorable = active;
+
+        if (active)
         {
             _alreadyHit.Clear();
-            GD.Print("[Hitbox] Ataque ATIVADO!");
             CheckOverlappingImmediately();
         }
-
-        Monitoring = active;
     }
 
     private void CheckOverlappingImmediately()

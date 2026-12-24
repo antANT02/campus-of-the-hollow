@@ -29,10 +29,12 @@ public sealed class LocomotionState : PlayerState
 
 public sealed class RollState : PlayerState
 {
-    // Mid-Roll @ 60 FPS: Total 0.60s (36f) | i-frames: 0.00s a 0.22s (13f)
-    private const float Duration = 0.60f;
-    private const float IFrameEnd = 0.22f;
+    private float _duration = 0.85f;
+    private const float IFrameEnd = 0.25f;
     private Vector3 _rollDir;
+
+    // Propriedade/variável para futuro sistema de peso de armadura (ex: modificador de velocidade do roll)
+    public float ArmorWeightMultiplier { get; set; } = 1.0f;
 
     public RollState(PlayerController p, PlayerStateMachine m) : base(p, m) { }
 
@@ -42,11 +44,28 @@ public sealed class RollState : PlayerState
         Vector3 inputDir = Player.GetCameraRelativeInput();
         _rollDir = inputDir.LengthSquared() > 0.01f ? inputDir : -Player.GlobalTransform.Basis.Z;
         Player.IsInvulnerable = true;
+
+        if (Player.AnimPlayer != null && Player.AnimPlayer.HasAnimation("roll/mixamo_com"))
+        {
+            var anim = Player.AnimPlayer.GetAnimation("roll/mixamo_com");
+            if (anim != null)
+            {
+                float animLen = (float)anim.Length;
+                float speedScale = 1.6f * ArmorWeightMultiplier;
+                Player.AnimPlayer.SpeedScale = speedScale;
+                Player.AnimPlayer.Play("roll/mixamo_com");
+                _duration = animLen / speedScale;
+            }
+        }
     }
 
     public override void Exit()
     {
         Player.IsInvulnerable = false;
+        if (Player.AnimPlayer != null)
+        {
+            Player.AnimPlayer.SpeedScale = 1.0f;
+        }
     }
 
     public override void PhysicsUpdate(double delta)
@@ -54,22 +73,23 @@ public sealed class RollState : PlayerState
         base.PhysicsUpdate(delta);
         Player.IsInvulnerable = StateTime <= IFrameEnd;
 
-        float speed = StateTime < 0.40f ? Player.RollSpeed : Player.RollSpeed * 0.25f;
+        float speed = StateTime < (_duration * 0.7f) ? Player.RollSpeed : Player.RollSpeed * 0.15f;
         Player.Velocity = new Vector3(_rollDir.X * speed, Player.Velocity.Y - Player.Gravity * (float)delta, _rollDir.Z * speed);
         Player.RotateToward(_rollDir, delta);
         Player.MoveAndSlide();
 
-        if (StateTime >= Duration)
+        if (StateTime >= _duration)
             Machine.ChangeState(Player.LocomotionState);
     }
 }
 
 public sealed class AttackLightState : PlayerState
 {
-    // Espada Reta R1 @ 60 FPS: Startup 10f (0.16s) | Active 6f (0.10s) | Recovery 18f (0.30s)
-    private const float StartupEnd = 0.16f;
-    private const float ActiveEnd = 0.26f;
-    private const float TotalDuration = 0.56f;
+    private const float SpeedScaleVal = 1.8f;
+    private float _startupEnd = 0.12f;
+    private float _activeEnd = 0.38f;
+    private float _totalDuration = 0.56f;
+    private Vector3 _attackDir;
 
     public AttackLightState(PlayerController p, PlayerStateMachine m) : base(p, m) { }
 
@@ -77,26 +97,84 @@ public sealed class AttackLightState : PlayerState
     {
         base.Enter();
         Player.SetWeaponHitboxActive(false);
+
+        Vector3 inputDir = Player.GetCameraRelativeInput();
+        if (inputDir.LengthSquared() > 0.01f)
+        {
+            _attackDir = inputDir;
+        }
+        else
+        {
+            _attackDir = -Player.GlobalTransform.Basis.Z;
+        }
+
+        float targetYaw = Mathf.Atan2(-_attackDir.X, -_attackDir.Z);
+        Player.Rotation = new Vector3(0f, targetYaw, 0f);
+
+        var visualRoot = Player.GetNodeOrNull<Node3D>("VisualRoot");
+        if (visualRoot != null)
+        {
+            visualRoot.Rotation = Vector3.Zero;
+        }
+
+        if (Player.AnimPlayer != null && Player.AnimPlayer.HasAnimation("combo_espada/mixamo_com"))
+        {
+            var anim = Player.AnimPlayer.GetAnimation("combo_espada/mixamo_com");
+            if (anim != null)
+            {
+                float animLen = (float)anim.Length;
+                _totalDuration = animLen / SpeedScaleVal;
+                _startupEnd = 0.16f / SpeedScaleVal;
+                _activeEnd = 0.38f / SpeedScaleVal;
+
+                Player.AnimPlayer.SpeedScale = SpeedScaleVal;
+                Player.AnimPlayer.Play("combo_espada/mixamo_com");
+            }
+        }
     }
 
     public override void Exit()
     {
         Player.SetWeaponHitboxActive(false);
+        Player.Velocity = new Vector3(0f, Player.Velocity.Y, 0f);
+        if (Player.AnimPlayer != null)
+        {
+            Player.AnimPlayer.SpeedScale = 1.0f;
+        }
     }
 
     public override void PhysicsUpdate(double delta)
     {
         base.PhysicsUpdate(delta);
 
-        bool active = StateTime >= StartupEnd && StateTime <= ActiveEnd;
+        float targetYaw = Mathf.Atan2(-_attackDir.X, -_attackDir.Z);
+        Player.Rotation = new Vector3(0f, targetYaw, 0f);
+
+        bool active = StateTime >= _startupEnd && StateTime <= _activeEnd;
         Player.SetWeaponHitboxActive(active);
 
-        // Desaceleração durante o golpe (Animation Commitment)
-        Player.Velocity = new Vector3(0f, Player.Velocity.Y - Player.Gravity * (float)delta, 0f);
+        float normalizedTime = Mathf.Clamp(StateTime / _totalDuration, 0f, 1f);
+        float forwardSpeed = 0f;
+        if (normalizedTime < 0.2f)
+        {
+            forwardSpeed = 2.0f * (normalizedTime / 0.2f);
+        }
+        else if (normalizedTime < 0.8f)
+        {
+            forwardSpeed = 2.0f;
+        }
+        else if (normalizedTime < 1.0f)
+        {
+            float t = (normalizedTime - 0.8f) / 0.2f;
+            forwardSpeed = Mathf.Lerp(2.0f, 0.0f, t);
+        }
+
+        Player.Velocity = new Vector3(_attackDir.X * forwardSpeed, Player.Velocity.Y - Player.Gravity * (float)delta, _attackDir.Z * forwardSpeed);
         Player.MoveAndSlide();
 
-        if (StateTime >= TotalDuration)
+        if (StateTime >= _totalDuration)
         {
+            Player.Velocity = new Vector3(0f, Player.Velocity.Y, 0f);
             if (Player.Buffer.Consume("sprint_roll") && Player.Stats.TryConsumeStamina(22f))
                 Machine.ChangeState(Player.RollState);
             else

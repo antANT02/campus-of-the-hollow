@@ -1,0 +1,12 @@
+{
+  "textures": [
+    { "name": "asphalt_02", "category": "textures" },
+    { "name": "worn_concrete_floor", "category": "textures" },
+    { "name": "mossy_rock", "category": "textures" }
+  ],
+  "models": [
+    { "name": "Barrel_01", "category": "models" },
+    { "name": "painted_wooden_bench", "category": "models" },
+    { "name": "rock_moss_set_01", "category": "models" }
+  ]
+}
